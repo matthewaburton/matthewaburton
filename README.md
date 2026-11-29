@@ -61,7 +61,7 @@ AI agents, mostly in Go and Python; I also work in TypeScript, Java/Kotlin, and 
     <tr>
       <td>
         <a href="https://github.com/matthewaburton/agent-skills">matthewaburton/agent-skills</a><br><br>
-        <em>Reusable agent skills (planning, plan review, change verification, commit messages), shared across the MCP servers</em>
+        <em>Reusable, project-agnostic agent skills (planning, plan review, change verification, commit messages), copied into each project and customized there</em>
       </td>
       <td>—</td>
       <td>—</td>
