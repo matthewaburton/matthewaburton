@@ -99,9 +99,9 @@ plays Minecraft as a co-op survival partner.
 ## Recent Activity
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#10](https://github.com/mab-go/.github/pull/10) in [mab-go/.github](https://github.com/mab-go/.github)
-2. 💪 Opened PR [#10](https://github.com/mab-go/.github/pull/10) in [mab-go/.github](https://github.com/mab-go/.github)
-3. 💪 Opened PR [#12](https://github.com/mab-go/golem/pull/12) in [mab-go/golem](https://github.com/mab-go/golem)
-4. 🎉 Merged PR [#87](https://github.com/mab-go/xmind-mcp/pull/87) in [mab-go/xmind-mcp](https://github.com/mab-go/xmind-mcp)
-5. 💪 Opened PR [#87](https://github.com/mab-go/xmind-mcp/pull/87) in [mab-go/xmind-mcp](https://github.com/mab-go/xmind-mcp)
+1. 🚀 Published release [v0.2.0](https://github.com/mab-go/golem/releases/tag/v0.2.0) in [mab-go/golem](https://github.com/mab-go/golem)
+2. 🎉 Merged PR [#13](https://github.com/mab-go/golem/pull/13) in [mab-go/golem](https://github.com/mab-go/golem)
+3. 💪 Opened PR [#13](https://github.com/mab-go/golem/pull/13) in [mab-go/golem](https://github.com/mab-go/golem)
+4. 🎉 Merged PR [#12](https://github.com/mab-go/golem/pull/12) in [mab-go/golem](https://github.com/mab-go/golem)
+5. 🎉 Merged PR [#19](https://github.com/mab-go/trello-mcp/pull/19) in [mab-go/trello-mcp](https://github.com/mab-go/trello-mcp)
 <!--END_SECTION:activity-->
