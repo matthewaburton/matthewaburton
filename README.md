@@ -21,7 +21,7 @@ AI agents, mostly in Go and Python; I also work in TypeScript, Java/Kotlin, and 
     <tr>
       <td>
         <a href="https://github.com/mab-go/xmind-mcp">mab-go/xmind-mcp</a><br><br>
-        <em>MCP server for reading and writing XMind mind map files</em>
+        <em>Unofficial MCP server for reading and writing XMind mind map files</em>
       </td>
       <td><a href="https://github.com/mab-go/xmind-mcp"><img src="https://img.shields.io/github/languages/top/mab-go/xmind-mcp?style=flat" alt="Language" /></a></td>
       <td><a href="https://github.com/mab-go/xmind-mcp/actions"><img src="https://img.shields.io/github/check-runs/mab-go/xmind-mcp/main?style=flat&labelColor=555555&label=checks" alt="Build Status" /></a></td>
@@ -31,7 +31,7 @@ AI agents, mostly in Go and Python; I also work in TypeScript, Java/Kotlin, and 
     <tr>
       <td>
         <a href="https://github.com/mab-go/sheets-mcp">mab-go/sheets-mcp</a><br><br>
-        <em>MCP server for Google Sheets; responses optimized using TOON (Token-Oriented Object Notation)</em>
+        <em>Unofficial MCP server for Google Sheets; responses optimized using TOON (Token-Oriented Object Notation)</em>
       </td>
       <td><a href="https://github.com/mab-go/sheets-mcp"><img src="https://img.shields.io/github/languages/top/mab-go/sheets-mcp?style=flat" alt="Language" /></a></td>
       <td><a href="https://github.com/mab-go/sheets-mcp/actions"><img src="https://img.shields.io/github/check-runs/mab-go/sheets-mcp/main?style=flat&labelColor=555555&label=checks" alt="Build Status" /></a></td>
@@ -41,7 +41,7 @@ AI agents, mostly in Go and Python; I also work in TypeScript, Java/Kotlin, and 
     <tr>
       <td>
         <a href="https://github.com/mab-go/trello-mcp">mab-go/trello-mcp</a><br><br>
-        <em>MCP server for Trello (a web-based, kanban-style list-making app from Atlassian)</em>
+        <em>Unofficial MCP server for Trello (a web-based, kanban-style list-making app from Atlassian)</em>
       </td>
       <td><a href="https://github.com/mab-go/trello-mcp"><img src="https://img.shields.io/github/languages/top/mab-go/trello-mcp?style=flat" alt="Language" /></a></td>
       <td><a href="https://github.com/mab-go/trello-mcp/actions"><img src="https://img.shields.io/github/check-runs/mab-go/trello-mcp/main?style=flat&labelColor=555555&label=checks" alt="Build Status" /></a></td>
