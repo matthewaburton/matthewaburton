@@ -8,9 +8,9 @@ I build teams, and I build with them. My projects, writing and experience are at
 ## Recent Activity
 
 <!--START_SECTION:activity-->
-1. 🚀 Published release [v0.2.0](https://github.com/mab-go/golem/releases/tag/v0.2.0) in [mab-go/golem](https://github.com/mab-go/golem)
-2. 🎉 Merged PR [#13](https://github.com/mab-go/golem/pull/13) in [mab-go/golem](https://github.com/mab-go/golem)
-3. 💪 Opened PR [#13](https://github.com/mab-go/golem/pull/13) in [mab-go/golem](https://github.com/mab-go/golem)
-4. 🎉 Merged PR [#12](https://github.com/mab-go/golem/pull/12) in [mab-go/golem](https://github.com/mab-go/golem)
-5. 🎉 Merged PR [#19](https://github.com/mab-go/trello-mcp/pull/19) in [mab-go/trello-mcp](https://github.com/mab-go/trello-mcp)
+1. 💪 Opened PR [#6](https://github.com/matthewaburton/predictioneers-game-skill/pull/6) in [matthewaburton/predictioneers-game-skill](https://github.com/matthewaburton/predictioneers-game-skill)
+2. 🎉 Merged PR [#5](https://github.com/matthewaburton/predictioneers-game-skill/pull/5) in [matthewaburton/predictioneers-game-skill](https://github.com/matthewaburton/predictioneers-game-skill)
+3. 💪 Opened PR [#5](https://github.com/matthewaburton/predictioneers-game-skill/pull/5) in [matthewaburton/predictioneers-game-skill](https://github.com/matthewaburton/predictioneers-game-skill)
+4. 🎉 Merged PR [#3](https://github.com/matthewaburton/predictioneers-game-skill/pull/3) in [matthewaburton/predictioneers-game-skill](https://github.com/matthewaburton/predictioneers-game-skill)
+5. 💪 Opened PR [#3](https://github.com/matthewaburton/predictioneers-game-skill/pull/3) in [matthewaburton/predictioneers-game-skill](https://github.com/matthewaburton/predictioneers-game-skill)
 <!--END_SECTION:activity-->
