@@ -1,0 +1,9 @@
+# The site checkout make site makes, and the font cache make fonts keeps.
+/build/
+
+# Tools installed by make setup.
+/bin/
+
+# Claude Code worktrees and per-user settings.
+/.claude/worktrees/
+/.claude/settings.local.json

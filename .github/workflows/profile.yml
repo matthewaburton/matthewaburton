@@ -1,0 +1,134 @@
+name: Profile
+
+# Checks every change against the release of mattburton.dev that SITE names. Each day,
+# it asks GitHub for the site's latest release and draws the profile from it on both
+# CPUs; it commits only if the two drawings are the same bytes and differ from what is
+# here. The profile changes only when the site does.
+#
+# GitHub turns off a public repository's schedule after 60 days without activity, and
+# the site may go longer than that between releases. So each daily run re-enables this
+# workflow through GitHub's API, which keeps the schedule on, in a job of its own that
+# runs even when a check fails. If it is ever off, turn it back on from the Actions tab,
+# or with gh workflow enable profile.yml.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time on a branch, so two redraws never race to push. A newer push to a
+# pull request cancels the older check; a redraw on main runs to the end.
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # The images must be the same bytes on every CPU; arm64 fuses where amd64 doesn't.
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Install tools
+        run: make setup
+      - run: make site check
+
+  # Its own job, needing nothing, so that the schedule stays on even while a check fails.
+  keepalive:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write # to keep the schedule on
+    steps:
+      - name: Keep the schedule on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable profile.yml --repo "$GITHUB_REPOSITORY"
+
+  # Which release to draw from, asked once, so that both CPUs draw from the same one.
+  latest:
+    needs: check
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      site: ${{ steps.latest.outputs.site }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Ask GitHub for the site's latest release
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          make latest
+          echo "site=$(cat SITE)" >> "$GITHUB_OUTPUT"
+
+  draw:
+    name: draw (${{ matrix.runner }})
+    needs: latest
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Draw from the latest release
+        env:
+          SITE_TAG: ${{ needs.latest.outputs.site }}
+        run: |
+          echo "$SITE_TAG" > SITE
+          make site profile
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: drawn-${{ matrix.runner }}
+          path: |
+            SITE
+            README.md
+            images/
+          retention-days: 7
+
+  publish:
+    needs: draw
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # to commit the profile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: drawn-*
+          path: ${{ runner.temp }}/drawn
+      - name: Refuse drawings that differ between the CPUs
+        run: diff -r "$RUNNER_TEMP/drawn/drawn-ubuntu-24.04" "$RUNNER_TEMP/drawn/drawn-ubuntu-24.04-arm"
+      - name: Commit, if the site has a new release
+        run: |
+          cp -R "$RUNNER_TEMP/drawn/drawn-ubuntu-24.04/." .
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "The profile is drawn from the site's latest release, $(cat SITE)."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Draw the profile from mattburton.dev $(cat SITE)"
+          git push
