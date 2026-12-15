@@ -23,10 +23,11 @@ The Go packages and tools I build are in **[mab-go](https://github.com/mab-go)**
 <!-- begin now: written by cmd/profile from mattburton.dev's source -->
 ## Current work
 
-<sub>Brought up to date in November 2026.</sub>
+<sub>Brought up to date in December 2026.</sub>
 
-- `active` Launching [mattburton.dev](https://mattburton.dev/); every change ships as a tagged release.
-- `active` Kerando and Mundology, two research projects in the lab, not yet public.
+- `active` Kerando and Mundology, two research projects in the lab: trials of what their patterns buy in agent-first development, and what they cost.
+- `active` Proxenos, an MCP server through which one coding agent consults another over the Agent Client Protocol (ACP); its first public release is in preparation.
+- `active` [mattburton.dev](https://mattburton.dev/)'s second phase: notes, and a feed for readers who subscribe.
 
 [Current work, in full →](https://mattburton.dev/now/)
 <!-- end now -->
@@ -37,11 +38,11 @@ The Go packages and tools I build are in **[mab-go](https://github.com/mab-go)**
 <a href="https://mattburton.dev/notes/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/matthewaburton/matthewaburton/main/images/connections-dark.svg">
-  <img src="https://raw.githubusercontent.com/matthewaburton/matthewaburton/main/images/connections-light.svg" width="100%" alt="The entries on mattburton.dev, by number, on a ring, with a line between two entries where either refers to the other: xmind-mcp (1) to 2, 3, 4, 5, 6, 8; sheets-mcp (2) to 1, 3, 4, 5, 8; agent-skills (3) to 1, 2, 4, 5, 6, 11; golem (4) to 1, 2, 3, 8; trello-mcp (5) to 1, 2, 3, 8; typograms (6) to 1, 3; The Predictioneer's Game skill (7) to none; mab-go/logging (8) to 1, 2, 4, 5; Kerando (9) to 10; Mundology (10) to 9; Critical Rhino (11) to 3, 12; Why this site is numbered (12) to 11.">
+  <img src="https://raw.githubusercontent.com/matthewaburton/matthewaburton/main/images/connections-light.svg" width="100%" alt="The entries on mattburton.dev, by number, on a ring, with a line between two entries where either refers to the other: xmind-mcp (1) to 2, 3, 4, 5, 6, 8, 13; sheets-mcp (2) to 1, 3, 4, 5, 8, 13; agent-skills (3) to 1, 2, 4, 5, 6, 11; golem (4) to 1, 2, 3, 8; trello-mcp (5) to 1, 2, 3, 8, 13; typograms (6) to 1, 3; The Predictioneer's Game skill (7) to none; mab-go/logging (8) to 1, 2, 4, 5, 14; Kerando (9) to 10, 13; Mundology (10) to 9; Critical Rhino (11) to 3, 12; Why this site is numbered (12) to 11; Pinax (13) to 1, 2, 5, 9, 14; Proxenos (14) to 8, 13.">
 </picture>
 </a>
 
-*Every entry, by number, with a line to each entry it refers to or that refers to it. Notice that xmind-mcp (1) and agent-skills (3) connect to six others each, more than any other entry.*
+*Every entry, by number, with a line to each entry it refers to or that refers to it. Notice that xmind-mcp (1) connects to seven others, more than any other entry.*
 <!-- end connections -->
 
 <!-- begin entries: written by cmd/profile from mattburton.dev's source -->
@@ -60,6 +61,8 @@ The Go packages and tools I build are in **[mab-go](https://github.com/mab-go)**
 - [Mundology (10)](https://mattburton.dev/notes/#10), *open*: A coding agent interviews the developer about the business before the application is built, and records what it learns as a graph of the business that a person confirms.
 - [Critical Rhino (11)](https://mattburton.dev/projects/critical-rhino/): A warm color scheme, dark and light, for editors and terminals, generated from one palette, with each color measured for contrast on the surfaces it is drawn on.
 - [Why this site is numbered (12)](https://mattburton.dev/notes/why-this-site-is-numbered/), *settled*: Every entry keeps the number it was given when it was written, so that entries can refer to one another and the work reads as one body rather than a list.
+- [Pinax (13)](https://mattburton.dev/projects/pinax/): A Go library that draws a repository's banner, social preview and mark as SVG, each on the same drafting sheet, so that the repositories that use it read as a set.
+- [Proxenos (14)](https://mattburton.dev/notes/#14), *holding*: An MCP server, in Go, through which one AI coding agent consults another as a peer, for second opinions, reviews and design questions. It runs the guest agent over the Agent Client Protocol (ACP) and holds it to the host's rules.
 
 </details>
 <!-- end entries -->
